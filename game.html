@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif ;
+            font-weight: bold;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1{
+            font-size: 3.5rem;
+            color: black;
+        }
+        .choices{
+            margin-bottom: 30px;
+
+        }
+        .choices button {
+            font-size: 6.5rem;
+            min-width: 160px;
+            margin: 0 10px;
+            border-radius: 250px;
+            background-color: aqua;
+        }
+        .choices button:hover{
+            background-color: aliceblue;
+        }
+        #playerdisplay,#computerdisplay{
+            font-size: 2.5rem;
+        }
+        #resultdisplay{
+            font-size: 5rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>ROCK-PAPER-SCISSORS</h1>
+    <div class="choices">
+    <button onclick="playgame('rock')">👊</button>
+    <button onclick="playgame('paper')">✋</button>
+    <button onclick="playgame('scissors')">👌</button>
+    </div>
+    <div id="playerdisplay">player</div>
+    <div id="computerdisplay">computer</div>
+    <div id="resultdisplay"></div>
+    
+</body>
+<script>
+    const choices=['rock','paper','scissors'];
+    const playerdisplay=document.getElementById("playerdisplay");
+    const computerdisplay=document.getElementById("computerdisplay");
+    const resultdisplay=document.getElementById('resultdisplay')
+    function playgame(playerchoice){
+        const computerchoice=choices[Math.floor(Math.random()*3)];
+        let result=" ";
+        if(playerchoice===computerchoice){
+                    result="its tie"
+        }
+        else{
+            switch(playerchoice){
+                case "rock":
+                      result=(computerchoice==="scissors")?"YOU WIN":"you lose";
+                      break;
+                case "paper":
+                      result=(computerchoice==="rock")?"YOU WIN":"you lose";
+                      break;
+                case "scissors":
+                      result=(computerchoice==="paper")?"YOU WIN":"you lose";
+                      break;
+            } 
+        }
+        playerdisplay.textContent=`player:${playerchoice}`;
+        computerdisplay.textContent=`computer:${computerchoice}`;
+        resultdisplay.textContent=result;
+    }
+</script>
+</html>
